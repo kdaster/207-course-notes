@@ -1,3 +1,5 @@
+import java.lang.reflect.Array;
+
 /**
  * Exercise (Chapter 1: Introduction to Java) — Strings and StringBuilder.
  *
@@ -9,7 +11,7 @@
 public class FirstLetters {
 
     public static void main(String[] args) {
-        String phrase = "Idol Long Oolong Vertical Europe University Toyota";
+        String phrase = " Idol Long Oolong Vertical Europe University Toyota";
         // Should print ILOVEUT once firstLetters is implemented.
         System.out.println("First letters of \"" + phrase + "\": " + firstLetters(phrase));
     }
@@ -25,7 +27,16 @@ public class FirstLetters {
      * @return the first character of each word, concatenated
      */
     public static String firstLetters(String words) {
-        // TODO: complete
-        return "";
+        String[] separatedWords = words.split(" ");
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < separatedWords.length; i++) {
+            if (separatedWords[i].equals("")) {
+                continue;
+            }
+            else {
+                result.append(separatedWords[i].charAt(0));
+            }
+        }
+        return result.toString();
     }
 }
