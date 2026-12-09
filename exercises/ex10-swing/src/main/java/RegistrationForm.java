@@ -1,4 +1,6 @@
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -25,32 +27,42 @@ import javax.swing.SwingUtilities;
  */
 public class RegistrationForm {
 
-  /**
-   * Builds the form panel. Change the layout here — the components you need are
-   * all present, but they are arranged in a single row rather than stacked.
-   *
-   * @return the form's root panel
-   */
-  public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
-  }
+    /**
+     * Builds the form panel. Change the layout here — the components you need are
+     * all present, but they are arranged in a single row rather than stacked.
+     *
+     * @return the form's root panel
+     */
+    public static JPanel buildForm() {
+        // Top: the two labelled fields, stacked in a 2x2 grid.
+        JPanel fields = new JPanel(new GridLayout(2, 2, 5, 5));
+        fields.add(new JLabel("First name:"));
+        fields.add(new JTextField(12));
+        fields.add(new JLabel("Last name:"));
+        fields.add(new JTextField(12));
 
-  /** Shows the form in a window so you can compare it with the target picture. */
-  public static void main(String[] args) {
-    SwingUtilities.invokeLater(
-        () -> {
-          JFrame frame = new JFrame("Registration");
-          frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          frame.setContentPane(buildForm());
-          frame.pack();
-          frame.setVisible(true);
-        });
-  }
+        // Bottom: the buttons, centred in one row.
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        buttons.add(new JButton("Submit"));
+        buttons.add(new JButton("Cancel"));
+
+        // Root: stack the two panels vertically.
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.add(fields);
+        panel.add(buttons);
+        return panel;
+    }
+
+    /** Shows the form in a window so you can compare it with the target picture. */
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(
+                () -> {
+                    JFrame frame = new JFrame("Registration");
+                    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                    frame.setContentPane(buildForm());
+                    frame.pack();
+                    frame.setVisible(true);
+                });
+    }
 }
